@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Journey ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff7eb3, #ff758c);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+p {
+    font-size: 1.2rem;
+}
+
+#message {
+    display: none;
+    font-size: 3rem;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Special Journey ❤️</h1>
+    <p id="status">Підготовка...</p>
+    <div id="message">I Love You ❤️</div>
+</div>
+
+<script>
+const locations = [
+    "48.110734,11.598571",
+    "37.764028,-122.425547",
+    "50.098652,8.634515",
+    "47.622876,-122.345262",
+    "48.798025,9.194155",
+    "48.849743,2.306125",
+    "50.098652,8.634515",
+    "41.873355,-87.665829"
+];
+
+let index = 0;
+
+function openNextLocation() {
+    if (index < locations.length) {
+        document.getElementById("status").innerText =
+            `Локація ${index + 1} з ${locations.length}`;
+
+        window.open(
+            `https://www.google.com/maps?q=${locations[index]}`,
+            "_blank"
+        );
+
+        index++;
+        setTimeout(openNextLocation, 5000);
+    } else {
+        document.getElementById("status").style.display = "none";
+        document.getElementById("message").style.display = "block";
+    }
+}
+
+setTimeout(openNextLocation, 2000);
+</script>
+
+</body>
+</html>
